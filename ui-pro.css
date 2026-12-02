@@ -283,3 +283,43 @@ html body{background:var(--canvas)!important;color:var(--ink)!important}
 .app-shell .ap-undo{flex:0 0 38px!important;border-radius:10px!important;font-size:18px!important}
 .app-shell .ap-head{font-size:15px!important;margin-bottom:8px!important}
 }
+@media screen and (max-width:760px){
+.app-shell .live-board{grid-template-columns:1fr 1fr!important;max-width:none!important;gap:6px!important}
+.app-shell .live-clock-card,.app-shell .live-score-card{padding:6px 8px!important;border-radius:10px!important}
+.app-shell .live-clock{font-size:22px!important;margin:0!important}
+.app-shell .live-score b{font-size:20px!important}
+.app-shell .live-score i{font-size:14px!important}
+.app-shell .live-team{font-size:9px!important;max-width:70px}
+.app-shell .clock-caption{font-size:8px!important}
+.app-shell .clock-actions{margin-top:4px!important}
+.app-shell .clock-actions .btn{min-height:26px!important;font-size:10px!important;padding:0 8px!important}
+.app-shell .period-scores{gap:3px!important;margin-top:3px!important}.app-shell .period-scores span{font-size:8px!important;padding:1px 5px!important}
+.app-shell .live-head{padding:12px 14px 40px!important}
+.app-shell .live-head h1{font-size:20px!important}
+.app-shell .live-head .save-state{display:none}
+.app-shell .live-head .editor-actions{flex-direction:row!important;gap:6px;flex-wrap:wrap}
+.app-shell .live-head .btn{min-height:32px!important;font-size:12px!important;padding:0 12px!important}
+/* Të dyja skuadrat krah për krah, pa scroll horizontal */
+.app-shell .ap-grid{grid-template-columns:1fr 1fr!important;gap:6px!important}
+.app-shell .action-panel{padding:8px!important}
+.app-shell .ap-col{grid-template-columns:1fr!important;padding:8px!important;gap:6px!important}
+.app-shell .ap-team{font-size:12px!important;gap:4px!important}
+.app-shell .ap-badge{display:none!important}
+.app-shell .ap-btn{min-height:40px!important;font-size:12px!important;padding:0 6px!important}
+.app-shell .ap-btn>span{gap:5px!important}
+.app-shell .ap-btn.sub{min-height:34px!important}
+.app-shell .ap-foul .ap-btn.foul em{display:none}
+.app-shell .ap-undo{flex:0 0 34px!important}
+.app-shell .ap-head small{display:none}
+.app-shell .ap-foot{margin-top:6px!important}
+.app-shell .ap-link{font-size:11px!important}
+.app-shell .ap-link.undo{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .live-wrap{width:calc(100% - 16px)!important}
+}
+@media screen and (max-width:360px){
+.app-shell .ap-btn{font-size:11px!important}.app-shell .ap-btn .ic{display:none}
+.app-shell .live-clock{font-size:19px!important}
+}
+@media screen and (max-width:760px){.app-shell .live-head{margin-left:-8px!important;margin-right:-8px!important;border-radius:0 0 18px 18px!important}}
+@media screen{.app-shell .live-main-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.app-shell .live-main-grid>*{min-width:0!important}}
+@media screen and (max-width:760px){.app-shell .live-main-grid{grid-template-columns:minmax(0,1fr)!important}.app-shell .live-sidebar{display:block!important}.app-shell .player-chips{flex-wrap:wrap}}
