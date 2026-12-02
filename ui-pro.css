@@ -226,3 +226,32 @@ html body{background:var(--canvas)!important;color:var(--ink)!important}
 .app-shell .action-panel .ap-foul.warn4 .ap-btn.foul{background:linear-gradient(135deg,#F97316,#EA580C)!important}
 .app-shell .action-panel .ap-foul.bonus .ap-btn.foul{background:linear-gradient(135deg,#EF4444,#B91C1C)!important}
 }
+@media screen{
+/* Ora dhe rezultati: kuti kompakte */
+.app-shell .live-head{padding-bottom:58px!important;margin-bottom:-44px!important}
+.app-shell .live-board{grid-template-columns:1fr 1fr!important;gap:12px!important}
+.app-shell .live-clock-card,.app-shell .live-score-card{padding:12px 16px!important;border-radius:16px!important;box-shadow:var(--shc)!important;display:flex!important;flex-direction:column;justify-content:center;min-height:0!important}
+.app-shell .live-clock{font-size:clamp(30px,4.2vw,42px)!important;margin:2px 0!important;line-height:1.1!important}
+.app-shell .clock-caption{font-size:10px!important}
+.app-shell .clock-actions{margin-top:6px!important}
+.app-shell .clock-actions .btn{min-height:38px!important;font-size:13px!important;padding:0 16px!important}
+.app-shell .live-score b{font-size:clamp(28px,3.8vw,38px)!important}
+.app-shell .live-score i{font-size:24px!important}
+.app-shell .live-team{font-size:12px!important}
+.app-shell .period-scores{margin-top:6px!important;gap:6px!important}.app-shell .period-scores span{padding:3px 10px!important;font-size:11px!important}
+.app-shell .score-title{font-size:10px!important}
+.app-shell .final-score{margin-top:6px!important;font-size:13px!important}
+/* Ngjarjet e palosshme */
+.app-shell .ev-box>.live-section-head{display:none!important}
+.app-shell .ev-toggle{width:100%;display:flex;align-items:center;gap:12px;border:1.5px solid var(--line)!important;background:#F5F8FC!important;border-radius:14px!important;padding:12px 14px!important;font-family:inherit;font-weight:800;font-size:14px;color:var(--navy)!important;cursor:pointer;text-align:left}
+.app-shell .ev-toggle:hover{border-color:var(--blue)!important}
+.app-shell .ev-toggle::before{content:"Ngjarjet e ndeshjes";font-weight:800}
+.app-shell .ev-count{background:var(--blue);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:12px;order:2}
+.app-shell .ev-last{flex:1;order:3;color:var(--muted);font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .ev-toggle em{order:4;font-style:normal;color:var(--blue);font-size:12px}
+.app-shell .ev-toggle svg{order:5;transition:transform .2s;color:var(--blue)}
+.app-shell .ev-open .ev-toggle svg{transform:rotate(180deg)}
+.app-shell .ev-box:not(.ev-open) #timeline{display:none!important}
+.app-shell .ev-open #timeline{margin-top:12px}
+@media(max-width:760px){.app-shell .live-board{grid-template-columns:1fr!important}}
+}

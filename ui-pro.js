@@ -170,3 +170,37 @@
     const first = q('.qe-teams button.on', form); if (first && !existing) first.focus({ preventScroll: true });
   }
 })();
+
+/* ---------- Ngjarjet e palosshme (mbyllen vetë pas 20 sekondash pa veprim) ---------- */
+(() => {
+  'use strict';
+  const IDLE_MS = 20000;
+  let open = false, timer = null;
+  const q = (s, r = document) => r.querySelector(s);
+  const last = () => { const l = [...(data.timeline || [])].filter(e => !e.auto).pop(); return l ? `${eventTitle(l)} · ${(data.teams[l.team] && data.teams[l.team].name) || ''} · ${l.minute || ''}'` : 'Nuk ka ngjarje ende'; };
+  function set(box, on) {
+    open = on; clearTimeout(timer);
+    box.classList.toggle('ev-open', on);
+    const b = q('.ev-toggle', box); if (b) { b.setAttribute('aria-expanded', on); b.querySelector('em').textContent = on ? 'Mbyll' : 'Hap'; }
+    if (on) timer = setTimeout(() => set(box, false), IDLE_MS);
+  }
+  const baseLive = window.renderLive;
+  window.renderLive = function () {
+    baseLive.apply(this, arguments);
+    const box = q('.live-events'); if (!box) return;
+    const head = q('.live-section-head', box); if (!head) return;
+    const n = (data.timeline || []).length;
+    box.classList.add('ev-box');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'ev-toggle'; btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = `<span class="ev-count">${n}</span><span class="ev-last">${escHtml(last())}</span><em>Hap</em><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+    head.after(btn);
+    btn.addEventListener('click', () => set(box, !box.classList.contains('ev-open')));
+    /* Çdo veprim brenda seksionit e rinis kohëmatësin 20-sekondësh */
+    const bump = () => { if (box.classList.contains('ev-open')) { clearTimeout(timer); timer = setTimeout(() => set(box, false), IDLE_MS); } };
+    ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'focusin', 'scroll'].forEach(t => box.addEventListener(t, bump, { passive: true, capture: true }));
+    /* Pas shtimit të një ngjarjeje seksioni mbetet i hapur dhe kohëmatësi fillon nga e para */
+    set(box, open);
+  };
+  function escHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+})();
