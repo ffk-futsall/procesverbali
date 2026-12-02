@@ -61,7 +61,7 @@
   /* ---------- Kyçja me verifikim ---------- */
   async function showLogin(notice = '') {
     const a = await getAdapter();
-    page(`<div class="tm-card tm-login"><div class="tm-seg" role="group" aria-label="Lloji i kyçjes"><button class="tm-btn sec" type="button" data-act="to-delegate" aria-pressed="false">Delegat</button><button class="tm-btn" type="button" aria-pressed="true">Skuadër</button></div>
+    page(`<div class="tm-card tm-login">
       <h1>Procesverbali</h1><p>Kyçja e përfaqësuesit të skuadrës</p>${demoBanner()}
       <form id="tm-login" novalidate>
         <label class="tm-label" for="tm-user">Emri i përdoruesit</label><input class="tm-input" id="tm-user" autocomplete="username" maxlength="40" required>
@@ -69,7 +69,6 @@
         <p class="tm-meta" style="margin-top:12px">Skuadra hapet automatikisht sipas llogarisë suaj. Nuk kërkohet kod verifikimi.</p>
         <p class="tm-err" data-msg role="alert">${esc(notice)}</p><button class="tm-btn">Vazhdo</button></form></div>`, 'tm-wrap');
     shell.querySelector('#tm-user').focus();
-    shell.querySelector('[data-act="to-delegate"]').onclick = toDelegate;
     shell.querySelector('#tm-login').onsubmit = ev => { ev.preventDefault(); busy(ev.currentTarget.querySelector('button'), async () => {
       const username = shell.querySelector('#tm-user').value.trim(), password = shell.querySelector('#tm-pass').value;
       if (!username || !password) throw new Error('Shkruani emrin e përdoruesit dhe fjalëkalimin.');
@@ -241,6 +240,6 @@
     showLogin();
   }
   const hasSession = () => { try { return !!sessionStorage.getItem(TOKEN_KEY); } catch { return false; } };
-  const wantsStart = () => hasSession() || /skuadra|demo/i.test(location.hash);
+  const wantsStart = () => /^\/skuadra(\/|$)/i.test(location.pathname) || /skuadra|demo/i.test(location.hash);
   window.TeamPortal = { start, hasSession, wantsStart };
 })();

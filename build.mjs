@@ -18,4 +18,5 @@ await writeFile('dist/index.html',html);await copyFile('delegate-app.js','dist/d
 await copyFile('vendor/supabase.js','dist/vendor/supabase.js');
 function sanitize(x){if(Array.isArray(x))return x.map(sanitize);if(x&&typeof x==='object'){const out={};for(const [k,v] of Object.entries(x)){if(['idNumber','photo','doc','photoName','docName','photoPath','photoUrl','documentPath','documentName','documentType'].includes(k))continue;out[k]=sanitize(v)}return out}return x;}
 const registry=JSON.parse(await readFile('skuadrat.json','utf8'));await writeFile('dist/skuadrat.json',JSON.stringify(sanitize(registry)));
+await mkdir('dist/fonts',{recursive:true});for(const f of ['ui-pro.css','ui-pro.js','logo-ffk-wide.png','fonts/manrope-latin-wght-normal.woff2','fonts/manrope-latin-ext-wght-normal.woff2'])await copyFile(f,'dist/'+f);
 await copyFile('_headers','dist/_headers');

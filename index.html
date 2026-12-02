@@ -562,7 +562,7 @@ body{background:var(--bg)!important;color:var(--ink)}
 @keyframes rpPulse{0%,100%{transform:none}50%{transform:scale(1.008)}}
 @media(max-width:600px){.rp-stack{top:66px}.rp-pop{padding:10px 11px}.rp-grid{gap:6px}.rp-grid b{font-size:18px}.rp-main b{font-size:22px}.rp-grid>div{padding:6px 7px}.rp-actions .btn{width:100%}}
 @media print{.rp-stack,.red-extra{display:none!important}}
-</style><style>#app{display:none}</style></head><body><noscript><p style="padding:24px;font:16px Arial">Aplikacioni kërkon JavaScript. Hapeni skedarin në Safari, Chrome ose Edge.</p></noscript><div id="app"></div><script>let SESSION_KEY='ffk-unselected-session', OLD_SESSION_KEY='ffk-unselected-old';
+</style><link rel="stylesheet" href="ui-pro.css"><style>#app{display:none}</style></head><body><noscript><p style="padding:24px;font:16px Arial">Aplikacioni kërkon JavaScript. Hapeni skedarin në Safari, Chrome ose Edge.</p></noscript><div id="app"></div><script>let SESSION_KEY='ffk-unselected-session', OLD_SESSION_KEY='ffk-unselected-old';
 const roles=['Përfaqësuesi','Trajneri','Nd.Trajneri','Tr.Portierave','Mjeku','Fizioterapeuti'];
 const disciplineRows={kvB1:'K.V SKUADRA A',kvB2:'K.V SKUADRA B',kkA:'K.K. SKUADRA A',kkB:'K.K SKUADRA B'};
 const phases={setup:'Ndeshja nuk ka filluar',first:'Pjesa e parë',halftime:'Pushimi mes pjesëve',second:'Pjesa e dytë',after_second:'Pjesa e dytë përfundoi',extra:'Koha shtesë',after_extra:'Koha shtesë përfundoi',penalties:'Penalltitë',finished:'Ndeshja përfundoi'};
@@ -1980,4 +1980,4 @@ function u(){var on=navigator.onLine;p.classList.toggle('off',!on);s.textContent
 addEventListener('online',u);addEventListener('offline',u);u();
 function foot(){var a=document.getElementById('app');if(!a||a.querySelector('.pro-foot')||!a.querySelector('.app-shell'))return;var f=document.createElement('div');f.className='pro-foot no-print';f.textContent='Federata e Futbollit e Kosovës · Futsall · Procesverbali Digjital';a.querySelector('.app-shell').appendChild(f)}
 new MutationObserver(foot).observe(document.getElementById('app')||document.body,{childList:true});foot()})();
-</script><script src="vendor/supabase.js"></script><script src="team-core.js"></script><script src="team-app.js"></script><script src="delegate-app.js"></script></body></html>
+</script><script src="vendor/supabase.js"></script><script src="team-core.js"></script><script src="team-app.js"></script><script src="delegate-app.js"></script><script src="ui-pro.js"></script></body></html>
