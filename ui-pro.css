@@ -255,3 +255,31 @@ html body{background:var(--canvas)!important;color:var(--ink)!important}
 .app-shell .ev-open #timeline{margin-top:12px}
 @media(max-width:760px){.app-shell .live-board{grid-template-columns:1fr!important}}
 }
+@media screen{
+/* Ora + rezultati: shirit i ngushtë në qendër */
+.app-shell .live-board{max-width:620px!important;margin-left:auto!important;margin-right:auto!important;gap:8px!important}
+.app-shell .live-clock-card,.app-shell .live-score-card{padding:8px 12px!important;border-radius:12px!important}
+.app-shell .live-clock{font-size:clamp(24px,3vw,30px)!important}
+.app-shell .live-score b{font-size:clamp(22px,2.6vw,28px)!important}
+.app-shell .live-score i{font-size:18px!important}
+.app-shell .live-team{font-size:11px!important;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .clock-caption{font-size:9px!important;letter-spacing:.06em!important}
+.app-shell #clockSub{display:none!important}
+.app-shell .clock-actions .btn{min-height:30px!important;font-size:12px!important;padding:0 12px!important}
+.app-shell .period-scores span{padding:2px 8px!important;font-size:10px!important}
+.app-shell .score-title{display:none!important}
+.app-shell .live-head{padding-bottom:46px!important;margin-bottom:-34px!important}
+/* Butonat e ngjarjeve: të vegjël, në rrjetë */
+.app-shell .action-panel{max-width:860px;margin-left:auto!important;margin-right:auto!important;padding:14px!important}
+.app-shell .ap-col{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;padding:12px!important;align-content:start}
+.app-shell .ap-team{grid-column:1/-1;font-size:13px!important}
+.app-shell .ap-two{display:contents!important}
+.app-shell .ap-foul{grid-column:auto!important}
+.app-shell .ap-btn{min-height:38px!important;font-size:13px!important;border-radius:10px!important;gap:6px!important;padding:0 10px!important;box-shadow:none!important}
+.app-shell .ap-btn.goal{min-height:38px!important;font-size:13px!important}
+.app-shell .ap-btn .ic{width:16px!important;height:16px!important}
+.app-shell .ap-btn.sub{grid-column:1/-1;min-height:34px!important;border-width:1.5px!important}
+.app-shell .ap-foul .ap-btn.foul b{min-width:22px!important;height:22px!important;font-size:12px!important;border-radius:7px!important}
+.app-shell .ap-undo{flex:0 0 38px!important;border-radius:10px!important;font-size:18px!important}
+.app-shell .ap-head{font-size:15px!important;margin-bottom:8px!important}
+}
